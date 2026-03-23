@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>r2r_start</name>
+  <version>0.1.0</version>
+  <description>r2r node</description>
+  <maintainer email="you@example.com">you</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cargo</buildtool_depend>
+
+  <export>
+    <build_type>ament_cargo</build_type>
+  </export>
+</package>
+
