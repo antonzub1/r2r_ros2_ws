@@ -7,12 +7,12 @@ async fn main() -> Result<()> {
     color_eyre::install()?;
 
     let ctx = r2r::Context::create()?;
-    let mut node = r2r::Node::create(ctx, "test_node", "")?;
+    let mut node = r2r::Node::create(ctx, "test_r2r_node", "")?;
     let publisher =
-        node.create_publisher::<r2r::std_msgs::msg::String>("/topic2", QosProfile::default())?;
+        node.create_publisher::<r2r::std_msgs::msg::String>("/r2r_topic2", QosProfile::default())?;
 
     let mut sub1 =
-        node.subscribe::<r2r::std_msgs::msg::String>("/topic", QosProfile::default())?;
+        node.subscribe::<r2r::std_msgs::msg::String>("/r2r_topic", QosProfile::default())?;
     tokio::task::spawn(async move {
         let mut x: i32 = 0;
         loop {
@@ -32,7 +32,7 @@ async fn main() -> Result<()> {
     });
 
     let mut sub2 =
-        node.subscribe_untyped("/topic2", "std_msgs/msg/String", QosProfile::default())?;
+        node.subscribe_untyped("/r2r_topic2", "std_msgs/msg/String", QosProfile::default())?;
     tokio::task::spawn(async move {
         while let Some(msg) = sub2.next().await {
             println!("topic2: new msg: {}", msg.expect("Deserialization error"));

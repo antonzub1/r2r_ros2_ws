@@ -7,21 +7,21 @@ from std_msgs.msg import String
 class TestNode(Node):
 
     def __init__(self):
-        super().__init__("test_node")
+        super().__init__("test_py_node")
         self.counter_ = 0
 
-        self.publisher_ = self.create_publisher(String, "/topic2", 10)
+        self.publisher_ = self.create_publisher(String, "/test_py_topic2", 10)
 
         self.subscription1_ = self.create_subscription(
             String,
-            "/topic",
+            "/test_py_topic",
             self.topic_callback,
             10
         )
 
         self.subscription2_ = self.create_subscription(
             String,
-            "/topic2",
+            "/test_py_topic2",
             self.topic2_callback,
             10
         )
@@ -34,7 +34,7 @@ class TestNode(Node):
         self.counter_ += 1
 
     def topic2_callback(self, msg: String):
-        self.get_logger().info(f"topic2: new msg: {msg.data}")
+        self.get_logger().info(f"test_py_topic2: new msg: {msg.data}")
 
 
 def main(args=None):
