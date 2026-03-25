@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <package format="3">
-  <name>r2r_start</name>
+  <name>my_r2r_pkg</name>
   <version>0.1.0</version>
   <description>r2r node</description>
   <maintainer email="you@example.com">you</maintainer>

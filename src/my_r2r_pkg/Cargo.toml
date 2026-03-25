@@ -1,5 +1,5 @@
 [package]
-name = "r2r_start"
+name = "my_r2r_pkg"
 version = "0.1.0"
 edition = "2024"
 

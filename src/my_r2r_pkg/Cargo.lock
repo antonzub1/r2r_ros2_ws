@@ -482,6 +482,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "my_r2r_pkg"
+version = "0.1.0"
+dependencies = [
+ "color-eyre",
+ "r2r",
+ "tokio",
+ "tokio-stream",
+]
+
+[[package]]
 name = "nom"
 version = "7.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -729,16 +739,6 @@ dependencies = [
  "paste",
  "r2r_common",
  "widestring",
-]
-
-[[package]]
-name = "r2r_start"
-version = "0.1.0"
-dependencies = [
- "color-eyre",
- "r2r",
- "tokio",
- "tokio-stream",
 ]
 
 [[package]]
